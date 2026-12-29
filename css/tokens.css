@@ -1,0 +1,79 @@
+/* ==========================================================================
+   SÓLIVA — Casa Termal & Spa
+   Design Tokens (White-label: edita aquí paleta, tipografía y radios)
+   ========================================================================== */
+
+:root {
+  /* Paleta — Piedra cálida, lino y ciprés profundo */
+  --bg-canvas: #F4F0E8;
+  --bg-sand: #EAE3D5;
+  --bg-elevated: #FAF8F4;
+  --bg-dark: #1F241E;
+  --bg-dark-soft: #2A3128;
+  --bg-dark-panel: #252B24;
+
+  --ink-primary: #23221F;
+  --ink-secondary: #5E5A52;
+  --ink-muted: #7C776D;
+  --ink-on-dark: #EFECE4;
+  --ink-on-dark-muted: #B6B1A4;
+
+  --accent-clay: #9A6B4C;
+  --accent-clay-dark: #7E553A;
+  --accent-brass: #B5976E;
+  --accent-sage: #586352;
+
+  --border-subtle: rgba(35, 34, 31, 0.12);
+  --border-strong: rgba(35, 34, 31, 0.24);
+  --border-dark-subtle: rgba(239, 236, 228, 0.14);
+  --border-dark-strong: rgba(239, 236, 228, 0.28);
+
+  --status-open: #4A7A58;
+  --status-closed: #9E6B4F;
+
+  /* Tipografía */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala fluida */
+  --text-xs: 0.72rem;
+  --text-sm: 0.85rem;
+  --text-base: 0.96rem;
+  --text-md: 1.08rem;
+  --text-lg: clamp(1.25rem, 1.8vw, 1.55rem);
+  --text-xl: clamp(1.75rem, 3vw, 2.45rem);
+  --text-2xl: clamp(2.25rem, 4.4vw, 3.6rem);
+  --text-hero: clamp(2.75rem, 6.2vw, 5.25rem);
+
+  /* Espaciado & layout */
+  --container-max: 1280px;
+  --container-narrow: 920px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-py: clamp(4.5rem, 8.5vw, 8.5rem);
+  --header-h: 76px;
+
+  /* Radios sobrios editoriales */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+
+  /* Elevación sutil */
+  --shadow-soft: 0 18px 48px -24px rgba(31, 36, 30, 0.22);
+  --shadow-drawer: -12px 0 48px rgba(18, 22, 18, 0.24);
+  --shadow-modal: 0 28px 80px -20px rgba(18, 22, 18, 0.42);
+
+  /* Movimiento */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-med: 420ms;
+  --dur-slow: 720ms;
+
+  /* Capas */
+  --z-base: 1;
+  --z-header: 40;
+  --z-bottom-bar: 45;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+}
