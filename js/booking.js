@@ -1,6 +1,6 @@
 /* ==========================================================================
    4-Step Booking Wizard with Real Calendar, Sensory Preferences,
-   Client-Side .ICS Export & Pre-filled WhatsApp Confirmation
+   Client-Side .ICS Export, Pre-filled WhatsApp & Accessible Focus Restore
    ========================================================================== */
 
 window.Soliva = window.Soliva || {};
@@ -15,6 +15,8 @@ window.Soliva = window.Soliva || {};
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+
+  let lastTriggerEl = null;
 
   function getNextOpenDate() {
     const d = new Date(today);
@@ -65,7 +67,8 @@ window.Soliva = window.Soliva || {};
     return `${d.getDate()} de ${MONTH_NAMES[d.getMonth()]} de ${d.getFullYear()}`;
   }
 
-  function open(opts = {}) {
+  function open(opts = {}, triggerEl) {
+    lastTriggerEl = triggerEl || document.activeElement;
     if (opts.treatmentId && DATA.treatments.some((t) => t.id === opts.treatmentId)) {
       draft.treatmentId = opts.treatmentId;
       draft.variantIdx = opts.variantIdx || 0;
@@ -80,13 +83,24 @@ window.Soliva = window.Soliva || {};
     render();
     modal.classList.add('is-open');
     document.body.classList.add('is-locked');
+    const closeBtn = modal.querySelector('[data-close-booking]');
+    if (closeBtn) closeBtn.focus();
   }
 
   function close() {
     const modal = document.getElementById('booking-modal');
-    if (!modal) return;
+    if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     document.body.classList.remove('is-locked');
+
+    // Limpiar estado transitorio y devolver foco al disparador
+    draft.step = 1;
+    draft.refCode = '';
+
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+      lastTriggerEl = null;
+    }
   }
 
   function renderStepper() {
@@ -108,7 +122,6 @@ window.Soliva = window.Soliva || {};
     const y = draft.calYear;
     const m = draft.calMonth;
     const firstDay = new Date(y, m, 1);
-    // Lunes = 0
     const startOffset = (firstDay.getDay() + 6) % 7;
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const dows = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
@@ -228,7 +241,6 @@ window.Soliva = window.Soliva || {};
       });
     } else if (draft.step === 2) {
       if (nextBtn) nextBtn.textContent = 'Personalizar ritual';
-      // Simular un horario ocupado determinista según el día
       const busyIdx = draft.date ? draft.date.getDate() % TIME_SLOTS.length : -1;
       body.innerHTML = `
         <div class="field-group" style="margin-bottom:1.1rem;">
@@ -344,7 +356,7 @@ window.Soliva = window.Soliva || {};
           </div>
           <div class="field-group">
             <label for="bk-phone">Teléfono / WhatsApp *</label>
-            <input id="bk-phone" class="input" type="tel" required value="${escapeHTML(draft.guestPhone)}" placeholder="+52 55 ...">
+            <input id="bk-phone" class="input" type="tel" required value="${escapeHTML(draft.guestPhone)}" placeholder="+57 316 ...">
           </div>
         </div>
         <div class="field-group">
@@ -398,9 +410,9 @@ window.Soliva = window.Soliva || {};
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//SOLIVA Casa Termal//Reserva//ES',
+      'PRODID:-//SOLIVA Casa Termal//Reserva//CO',
       'BEGIN:VEVENT',
-      `UID:${draft.refCode}@solivacasatermal.com`,
+      `UID:${draft.refCode}@solivaspa.co`,
       `DTSTART:${toICS(start)}`,
       `DTEND:${toICS(end)}`,
       `SUMMARY:SÓLIVA — ${t.title}`,
@@ -429,7 +441,7 @@ window.Soliva = window.Soliva || {};
     document.querySelectorAll('[data-open-booking]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tid = btn.getAttribute('data-open-booking');
-        open(tid && tid !== 'default' ? { treatmentId: tid } : {});
+        open(tid && tid !== 'default' ? { treatmentId: tid } : {}, btn);
       });
     });
 
@@ -459,6 +471,10 @@ window.Soliva = window.Soliva || {};
       }
       draft.step += 1;
       render();
+    });
+
+    document.addEventListener('soliva:currency-change', () => {
+      if (modal.classList.contains('is-open')) render();
     });
   }
 

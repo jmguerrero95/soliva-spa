@@ -1,7 +1,6 @@
 /* ==========================================================================
    SÓLIVA — Casa Termal & Spa
-   White-label Data Configuration
-   Edita este archivo para adaptar marca, contacto, precios, carta y equipo.
+   Configuración principal (Bucaramanga / Ruitoque, Santander, Colombia)
    ========================================================================== */
 
 window.Soliva = window.Soliva || {};
@@ -10,24 +9,25 @@ window.Soliva.DATA = {
   brand: {
     name: 'SÓLIVA',
     subtitle: 'Casa Termal & Spa',
-    city: 'Jardines del Pedregal',
-    address: 'Calle de los Olivos 214, Jardines del Pedregal',
-    phone: '+52 55 4162 8890',
-    whatsapp: '525541628890',
-    email: 'hola@solivacasatermal.com',
+    city: 'Floridablanca, Santander',
+    address: 'Km 2 Vía Ruitoque, Floridablanca · Área Metropolitana de Bucaramanga, Santander, Colombia',
+    shortAddress: 'Km 2 Vía Ruitoque, Floridablanca',
+    regionLine: 'Bucaramanga, Santander, Colombia',
+    phone: '+57 316 490 8820',
+    whatsapp: '573164908820',
+    email: 'hola@solivaspa.co',
     instagram: '@soliva.casatermal',
     hoursLabel: 'Mar – Dom · 09:00 a 21:00',
     closedNote: 'Lunes cerrado por mantenimiento termal',
-    capacityNote: 'Máximo 14 huéspedes por turno',
+    capacityNote: 'Máximo 14 huéspedes por franja',
     openHour: 9,
     closeHour: 21,
     closedDay: 1 // 1 = lunes
   },
 
   currencies: {
-    MXN: { code: 'MXN', symbol: '$', rate: 1, decimals: 0, label: 'MXN' },
-    USD: { code: 'USD', symbol: 'US$', rate: 0.056, decimals: 0, label: 'USD' },
-    EUR: { code: 'EUR', symbol: '€', rate: 0.051, decimals: 0, label: 'EUR' }
+    COP: { code: 'COP', symbol: '$', rate: 1, decimals: 0, label: 'COP' },
+    USD: { code: 'USD', symbol: 'US$', rate: 1 / 4150, decimals: 0, label: 'USD' }
   },
 
   categories: [
@@ -52,10 +52,10 @@ window.Soliva.DATA = {
       benefits: [
         'Desacelera el ritmo cardíaco',
         'Suaviza la rigidez cervical y lumbar',
-        'Acompañado de sonido subacuático suave'
+        'Acústica serena con luz cálida indirecta'
       ],
-      image: 'assets/images/pool-concrete.jpg',
-      alt: 'Piscina interior termal de piedra pizarra y travertino con luz indirecta'
+      image: 'assets/images/circuit-tepidarium.jpg',
+      alt: 'Tepidarium interior de piedra pizarra oscura y bordes en travertino cálido con agua serena'
     },
     {
       id: 'caldarium',
@@ -69,10 +69,10 @@ window.Soliva.DATA = {
       benefits: [
         'Relajación miofascial sostenida',
         'Estimula la circulación periférica',
-        'Prepara la piel para envolturas de arcilla'
+        'Prepara la piel para envolturas minerales'
       ],
       image: 'assets/images/pool-classic.jpg',
-      alt: 'Sala termal clásica abovedada con columnas de piedra y agua serena'
+      alt: 'Caldarium abovedado con columnas de piedra y agua termal serena'
     },
     {
       id: 'vapor',
@@ -82,14 +82,14 @@ window.Soliva.DATA = {
       duration: '10 – 12 min',
       atmosphere: 'Niebla botánica con hoja fresca',
       description:
-        'Vapor saturado al 98 % perfumado con ramas de eucalipto y romero cosechados cada semana. Despeja las vías respiratorias y facilita la renovación natural de la piel.',
+        'Vapor saturado al 98 % perfumado con ramas frescas de eucalipto y romero de la región andina. Despeja las vías respiratorias y facilita la renovación natural de la piel.',
       benefits: [
         'Oxigenación y apertura respiratoria',
         'Hidratación profunda de la epidermis',
-        'Infusión de aceites esenciales puros'
+        'Aroma natural de aceites esenciales puros'
       ],
-      image: 'assets/images/product-candle.jpg',
-      alt: 'Rama de eucalipto fresco, vela y lino verde oliva en luz natural'
+      image: 'assets/images/circuit-steam.jpg',
+      alt: 'Sala de vapor en piedra basalto oscura con neblina suave, eucalipto fresco y grifo de bronce'
     },
     {
       id: 'sauna',
@@ -102,8 +102,8 @@ window.Soliva.DATA = {
         'Calor seco de inspiración nórdica. Las paredes de cedro sin barniz liberan un aroma resinoso limpio que invita a pausar entre rondas de agua templada e infusión de manzanilla.',
       benefits: [
         'Favorece el descanso nocturno profundo',
-        'Libera endorfinas de recuperación muscular',
-        'Rociado ocasional con agua de abeto'
+        'Ayuda a la recuperación muscular tras entrenar',
+        'Rociado suave con agua aromática de pino'
       ],
       image: 'assets/images/circuit-sauna.jpg',
       alt: 'Interior de sauna de madera de cedro con estufa de piedras y cubo tradicional'
@@ -119,11 +119,11 @@ window.Soliva.DATA = {
         'El cierre vigorizante del circuito. Un baño breve de contraste que tonifica el sistema vascular, reduce la inflamación tras el entrenamiento y deja una sensación nítida de lucidez.',
       benefits: [
         'Recuperación muscular acelerada',
-        'Tonicidad y firmeza inmediata de la piel',
+        'Tonicidad y frescura inmediata de la piel',
         'Activación suave del sistema nervioso'
       ],
       image: 'assets/images/pool-mtn.jpg',
-      alt: 'Piscina de contraste fría rodeada de ventanales frente a pinos y montaña'
+      alt: 'Piscina de contraste fría rodeada de ventanales con vista a vegetación de montaña'
     }
   ],
 
@@ -136,15 +136,14 @@ window.Soliva.DATA = {
       pressure: 'Adaptable',
       summary:
         'Maniobras largas, cadenciosas y envolventes con aceite tibio de ciprés y almendra dulce para devolver soltura al cuerpo completo.',
-      botanicals: 'Ciprés mediterráneo, almendra prensada en frío y petitgrain',
+      botanicals: 'Ciprés andino, almendra prensada en frío y petitgrain',
       idealFor: 'Fatiga acumulada, estrés mental y descanso profundo',
       includes: 'Infusión de cierre y toallas calientes en pies y nuca',
       image: 'assets/images/treatment-massage.jpg',
       alt: 'Terapeuta realizando masaje relajante de espalda con aceite tibio',
       variants: [
-        { duration: 60, price: 1650 },
-        { duration: 90, price: 2250 },
-        { duration: 120, price: 2850 }
+        { duration: 60, price: 240000 },
+        { duration: 90, price: 330000 }
       ]
     },
     {
@@ -155,14 +154,14 @@ window.Soliva.DATA = {
       pressure: 'Profunda',
       summary:
         'Trabajo miofascial lento enfocado en trapecios, escápulas, antebrazos y zona lumbar. Pensado para aliviar nudos crónicos o sobrecarga deportiva.',
-      botanicals: 'Árnica de montaña, romero alcanforado y eucalipto',
+      botanicals: 'Árnica natural, romero alcanforado y eucalipto',
       idealFor: 'Deportistas, jornadas largas frente a pantalla y contracturas',
       includes: 'Compresa herbal tibia en columna cervical',
-      image: 'assets/images/philosophy-botanical.jpg',
-      alt: 'Masaje profundo en cuello y hombros con aceite esencial en cabina',
+      image: 'assets/images/treatment-deep-tissue.jpg',
+      alt: 'Manos aplicando masaje miofascial profundo en espalda alta y hombro sobre lino natural',
       variants: [
-        { duration: 60, price: 1750 },
-        { duration: 90, price: 2350 }
+        { duration: 60, price: 260000 },
+        { duration: 90, price: 350000 }
       ]
     },
     {
@@ -172,15 +171,15 @@ window.Soliva.DATA = {
       tag: 'Calor terapéutico',
       pressure: 'Media',
       summary:
-        'Rocas volcánicas lisas sumergidas en agua a 52 °C que se deslizan a lo largo de los meridianos musculares para disolver la rigidez sin dolor.',
-      botanicals: 'Sándalo australiano, lavanda silvestre y jojoba tibia',
+        'Rocas volcánicas lisas sumergidas en agua a 52 °C que se deslizan a lo largo de la musculatura para disolver la rigidez sin dolor.',
+      botanicals: 'Sándalo, lavanda de altura y jojoba tibia',
       idealFor: 'Tensión persistente, extremidades frías e insomnio',
       includes: 'Alineación dorsal con piedras templadas de cierre',
       image: 'assets/images/treatment-stones-back.jpg',
       alt: 'Piedras volcánicas negras alineadas sobre espalda en sesión de termoterapia',
       variants: [
-        { duration: 75, price: 2100 },
-        { duration: 90, price: 2450 }
+        { duration: 60, price: 270000 },
+        { duration: 90, price: 365000 }
       ]
     },
     {
@@ -192,13 +191,13 @@ window.Soliva.DATA = {
       summary:
         'Técnica de bombeo rítmico y ligero que favorece el retorno circulatorio, disminuye la pesadez en piernas y aporta sensación inmediata de ligereza.',
       botanicals: 'Abedul blanco, enebro y neroli',
-      idealFor: 'Retención de líquidos, post-vuelo y recuperación suave',
+      idealFor: 'Retención de líquidos, posviaje y recuperación suave',
       includes: 'Descanso final con piernas elevadas e infusión depurativa',
       image: 'assets/images/treatment-body.jpg',
       alt: 'Manos sirviendo aceite botánico tibio en cuenco de cerámica oscura',
       variants: [
-        { duration: 60, price: 1700 },
-        { duration: 90, price: 2300 }
+        { duration: 60, price: 245000 },
+        { duration: 90, price: 335000 }
       ]
     },
     {
@@ -208,15 +207,15 @@ window.Soliva.DATA = {
       tag: 'Firma de la casa',
       pressure: 'Media',
       summary:
-        'Limpieza suave, exfoliación enzimática y masaje miofascial intra-oral y con cuarzo rosa para liberar la mandíbula, desinflamar y redefinir el óvalo.',
+        'Limpieza suave, exfoliación enzimática y masaje miofascial con cuarzo rosa para liberar la mandíbula, desinflamar y devolver tonicidad al rostro.',
       botanicals: 'Camelia blanca, ácido hialurónico botánico y caléndula',
       idealFor: 'Bruxismo, rostro fatigado y pérdida de luminosidad',
       includes: 'Masaje de cráneo, cuello y escote durante mascarilla',
       image: 'assets/images/ritual-guasha-face.jpg',
       alt: 'Aplicación suave de piedra gua sha de cuarzo rosa sobre el rostro',
       variants: [
-        { duration: 60, price: 1850 },
-        { duration: 90, price: 2450 }
+        { duration: 60, price: 265000 },
+        { duration: 90, price: 360000 }
       ]
     },
     {
@@ -226,15 +225,15 @@ window.Soliva.DATA = {
       tag: 'Equilibrante',
       pressure: 'Suave',
       summary:
-        'Protocolo calmante con vapor tibio, extracción delicada y mascarilla de caolín mineral para refinar la textura sin resecar la barrera cutánea.',
-      botanicals: 'Caolín francés, manzanilla azul y escualano de olivo',
+        'Protocolo calmante con vapor tibio, extracción delicada y mascarilla de caolín mineral para refinar la textura sin resecar la piel.',
+      botanicals: 'Caolín mineral, manzanilla azul y escualano de olivo',
       idealFor: 'Pieles sensibles, mixtas o congestionadas por la ciudad',
       includes: 'Bruma fría de rosas y sérum reparador final',
       image: 'assets/images/treatment-facial-alt.jpg',
       alt: 'Esteticista aplicando mascarilla de arcilla blanca con brocha de madera',
       variants: [
-        { duration: 60, price: 1650 },
-        { duration: 75, price: 1980 }
+        { duration: 60, price: 225000 },
+        { duration: 90, price: 310000 }
       ]
     },
     {
@@ -244,15 +243,15 @@ window.Soliva.DATA = {
       tag: 'Hidratación',
       pressure: 'Suave',
       summary:
-        'Enfoque de recuperación intensiva con drenaje facial lento, compresas de lino aromáticas y elixir de rosa mosqueta para devolver elasticidad.',
+        'Recuperación intensiva con drenaje facial lento, compresas de lino aromáticas y elixir de rosa mosqueta para devolver suavidad y frescura.',
       botanicals: 'Rosa mosqueta orgánica, avena coloidal y niacinamida',
       idealFor: 'Pieles deshidratadas, jet-lag o exposición solar reciente',
       includes: 'Velo hidratante de contorno de ojos y masaje de manos',
       image: 'assets/images/treatment-facial.jpg',
       alt: 'Masaje facial y de hombros en luz cálida dentro de cabina minimalista',
       variants: [
-        { duration: 60, price: 1780 },
-        { duration: 90, price: 2380 }
+        { duration: 60, price: 245000 },
+        { duration: 90, price: 330000 }
       ]
     },
     {
@@ -262,33 +261,33 @@ window.Soliva.DATA = {
       tag: 'Renovación',
       pressure: 'Media',
       summary:
-        'Pulido corporal completo con sal marina gruesa, pétalos molidos y aceite tibio de almendra seguido de ducha de lluvia y manteca de karité.',
-      botanicals: 'Sal rosada mineral, pétalos de rosa damascena y karité crudo',
+        'Pulido corporal completo con sal mineral gruesa, pétalos molidos y aceite tibio de almendra seguido de ducha de lluvia y manteca de karité.',
+      botanicals: 'Sal rosada mineral, pétalos de rosa y karité crudo',
       idealFor: 'Piel opaca o áspera y preparación antes de un masaje',
       includes: 'Ducha botánica privada y nutrición corporal completa',
       image: 'assets/images/product-salts-dried.jpg',
       alt: 'Sales minerales rosadas con capullos de rosa secos y cuchara de madera',
       variants: [
-        { duration: 60, price: 1550 },
-        { duration: 90, price: 2150 }
+        { duration: 60, price: 220000 },
+        { duration: 90, price: 305000 }
       ]
     },
     {
       id: 'envoltura-lodo',
       category: 'corporales',
-      title: 'Envoltura de Arcilla & Aceite Tibio',
+      title: 'Envoltura de Arcilla & Café de Santander',
       tag: 'Detox mineral',
       pressure: 'Suave',
       summary:
-        'Aplicación generosa de lodo termal rico en magnesio sobre todo el cuerpo, reposo envuelto en lino térmico y masaje craneal durante la espera.',
-      botanicals: 'Arcilla volcánica, algas pardas y aceite de ciprés',
+        'Mezcla mineral de arcilla volcánica y café tostado de origen santandereano sobre todo el cuerpo, reposo en lino térmico y masaje craneal.',
+      botanicals: 'Arcilla mineral, café orgánico de Santander y aceite de ciprés',
       idealFor: 'Sensación de pesadez corporal y piel cansada',
       includes: 'Masaje craneal de 15 min y ducha templada',
-      image: 'assets/images/treatment-body.jpg',
-      alt: 'Vertido de aceite tibio artesanal durante ritual corporal en camilla',
+      image: 'assets/images/treatment-mud-wrap.jpg',
+      alt: 'Cuenco cerámico con café molido orgánico, jabones artesanales y frascos ámbar sobre lino',
       variants: [
-        { duration: 75, price: 1950 },
-        { duration: 105, price: 2550 }
+        { duration: 60, price: 255000 },
+        { duration: 90, price: 345000 }
       ]
     },
     {
@@ -298,15 +297,15 @@ window.Soliva.DATA = {
       tag: 'Aforo máx. 14',
       pressure: 'Adaptable',
       summary:
-        'Recorrido guiado de 90 minutos por nuestras cinco salas de agua y vapor: Tepidarium, Caldarium, Vapor de Eucalipto, Sauna de Cedro y Frigidarium.',
+        'Recorrido pausado por nuestras cinco salas de agua y vapor: Tepidarium, Caldarium, Vapor de Eucalipto, Sauna de Cedro y Frigidarium.',
       botanicals: 'Infusión de eucalipto, agua mineralizada y té de manzanilla',
       idealFor: 'Desconexión de media mañana o tarde sin pantallas',
-      includes: 'Bata de algodón peinado, sandalias, toallas y taquilla privada',
+      includes: 'Bata de algodón peinado, sandalias, toallas y casillero privado',
       image: 'assets/images/pool-stone-warm.jpg',
       alt: 'Piscina interior termal en piedra travertino y pizarra en ambiente silencioso',
       variants: [
-        { duration: 90, price: 980 },
-        { duration: 120, price: 1250 }
+        { duration: 60, price: 220000 },
+        { duration: 90, price: 265000 }
       ]
     },
     {
@@ -316,15 +315,15 @@ window.Soliva.DATA = {
       tag: 'Más solicitado',
       pressure: 'Adaptable',
       summary:
-        'Nuestra combinación esencial: una hora en el circuito hidrotermal para soltar la temperatura del cuerpo seguida de un masaje de autor en cabina.',
+        'Nuestra combinación esencial: circuito hidrotermal para soltar la temperatura del cuerpo seguido de un masaje de la casa en cabina.',
       botanicals: 'Ciprés, bergamota verde y almendra dulce',
-      idealFor: 'Primera visita a Sóliva o regalo inolvidable',
-      includes: 'Circuito 60 min + infusión de estación en patio interior',
-      image: 'assets/images/pool-glass.jpg',
-      alt: 'Alberca termal bajo arcos de piedra y techo de cristal rodeada de olivos',
+      idealFor: 'Primera visita a Sóliva o regalo especial',
+      includes: 'Circuito termal + infusión de hierbas frescas en patio interior',
+      image: 'assets/images/treatment-thermal-ritual.jpg',
+      alt: 'Bata de algodón waffle doblada, cepillo de madera y taza de infusión junto al agua termal',
       variants: [
-        { duration: 120, price: 2450 },
-        { duration: 150, price: 2950 }
+        { duration: 60, price: 340000 },
+        { duration: 90, price: 390000 }
       ]
     },
     {
@@ -334,14 +333,15 @@ window.Soliva.DATA = {
       tag: 'Holístico',
       pressure: 'Suave',
       summary:
-        'Un ritual pausado que integra circuito termal breve, masaje craneofacial con piedras frías de cuarzo rosa y aromaterapia a medida.',
-      botanicals: 'Incienso boswellia, lavanda fina y cuarzo rosa natural',
-      idealFor: 'Sobrecarga mental, ansiedad y recuperación del sueño',
-      includes: 'Té de tila y azahar en sala de reposo silenciosa',
+        'Un ritual lento que integra circuito termal breve, masaje craneofacial con piedras frías de cuarzo rosa y aromaterapia a medida.',
+      botanicals: 'Incienso natural, lavanda fina y cuarzo rosa',
+      idealFor: 'Sobrecarga mental, estrés y recuperación del sueño',
+      includes: 'Infusión de limoncillo y azahar en sala de reposo silenciosa',
       image: 'assets/images/ritual-guasha-hands.jpg',
       alt: 'Manos sosteniendo piedra de cuarzo rosa gua sha bajo luz cálida sobre lino',
       variants: [
-        { duration: 105, price: 2350 }
+        { duration: 60, price: 295000 },
+        { duration: 90, price: 375000 }
       ]
     },
     {
@@ -351,41 +351,42 @@ window.Soliva.DATA = {
       tag: 'Incluye tina privada',
       pressure: 'Adaptable',
       summary:
-        'Acceso exclusivo a nuestra suite abovedada con tina de inmersión mineral, masaje sincronizado para dos y servicio privado de infusión y fruta de temporada.',
+        'Acceso exclusivo a nuestra suite abovedada en piedra con tina de inmersión mineral, masaje simultáneo para dos e infusión con fruta fresca.',
       botanicals: 'Sales de rosas, sándalo cálido y vela de eucalipto',
-      idealFor: 'Aniversarios, celebraciones íntimas o escapada de fin de semana',
+      idealFor: 'Aniversarios, celebraciones íntimas o pausa de fin de semana',
       includes: 'Tina privada 30 min, masaje 60 o 90 min y sala de descanso',
-      image: 'assets/images/suite-couples.jpg',
-      alt: 'Suite privada con tina exenta frente a gran ventanal en arco y planta natural',
+      image: 'assets/images/treatment-couples-massage.jpg',
+      alt: 'Cabina doble de spa con dos camillas de madera, lino cálido y nichos iluminados',
       variants: [
-        { duration: 120, price: 4850 },
-        { duration: 150, price: 5900 }
+        { duration: 60, price: 590000 },
+        { duration: 90, price: 680000 }
       ]
     },
     {
       id: 'pareja-termal',
       category: 'parejas',
-      title: 'Circuito & Masaje para Dos',
+      title: 'Circuito & Baño para Dos',
       tag: 'Para 2 huéspedes',
       pressure: 'Adaptable',
       summary:
-        'Compartan el recorrido hidrotermal de cinco temperaturas y continúen en cabina doble con masaje personalizado de aceite tibio.',
-      botanicals: 'Ciprés, neroli y almendra tibia',
-      idealFor: 'Regalo en pareja o tarde de pausa compartida',
-      includes: 'Dos accesos termales + cabina doble + brindis de infusión fría',
-      image: 'assets/images/suite-lounge.jpg',
-      alt: 'Camastro de descanso en spa con toalla enrollada en tono arena cálido',
+        'Compartan el recorrido hidrotermal de cinco temperaturas seguido de una inmersión privada en tina de basalto con velas y aceite tibio.',
+      botanicals: 'Ciprés, neroli y sales minerales',
+      idealFor: 'Regalo en pareja o tarde de calma compartida',
+      includes: 'Dos accesos termales + tina privada + infusión fría de estación',
+      image: 'assets/images/treatment-couples-thermal.jpg',
+      alt: 'Tina privada de piedra basalto para dos personas iluminada con velas de cera de abeja',
       variants: [
-        { duration: 150, price: 4450 }
+        { duration: 60, price: 490000 },
+        { duration: 90, price: 580000 }
       ]
     }
   ],
 
   addons: [
-    { id: 'add-circuit', label: 'Circuito hidrotermal previo', extra: '+45 min', price: 480 },
-    { id: 'add-scalp', label: 'Masaje craneal & cuello tibio', extra: '+20 min', price: 390 },
-    { id: 'add-tea', label: 'Degustación de infusión & fruta', extra: 'Terraza', price: 240 },
-    { id: 'add-aroma', label: 'Aceite esencial a medida (10 ml)', extra: 'Llévalo a casa', price: 320 }
+    { id: 'add-circuit', label: 'Circuito hidrotermal previo', extra: '+45 min', price: 85000 },
+    { id: 'add-scalp', label: 'Masaje craneal & cuello tibio', extra: '+20 min', price: 65000 },
+    { id: 'add-tea', label: 'Degustación de infusión & fruta', extra: 'Terraza', price: 45000 },
+    { id: 'add-aroma', label: 'Aceite esencial a medida (10 ml)', extra: 'Llévalo a casa', price: 55000 }
   ],
 
   suites: [
@@ -395,33 +396,33 @@ window.Soliva.DATA = {
       title: 'Suite Privada en Pareja',
       duration: '150 min',
       description:
-        'Durante dos horas y media, la suite superior queda reservada exclusivamente para ustedes. Comienza con un baño mineral aromático junto al ventanal, sigue con un masaje simultáneo en camilla térmica y termina sin prisas en la sala de reposo.',
+        'Durante dos horas y media, nuestra suite abovedada en piedra queda reservada exclusivamente para ustedes. Comienza con un baño mineral aromático a la luz de velas, sigue con un masaje simultáneo en camilla térmica y cierra sin prisas en la sala de reposo.',
       highlights: [
-        'Tina exenta con sales termales de rosa y eucalipto',
+        'Tina exenta de piedra con sales termales de rosa y eucalipto',
         'Masaje simultáneo de 90 min con aceite a elección',
-        'Servicio privado de té de estación, nueces y fruta fresca',
+        'Servicio privado de infusión herbal, frutos secos y fruta local',
         'Acceso al patio silencioso y batas de algodón orgánico'
       ],
-      price: 5900,
+      price: 680000,
       image: 'assets/images/suite-couples.jpg',
-      alt: 'Suite privada con tina minimalista frente a ventanal en arco'
+      alt: 'Suite privada abovedada de piedra natural con tina oscura humeante, velas y batas de lino'
     },
     {
       id: 'ritual-respiracion',
       kicker: 'Inmersión Individual · Día de Pausa',
       title: 'Jornada Termal Completa',
-      duration: '210 min',
+      duration: '180 min',
       description:
-        'Un itinerario pensado para borrar el reloj. Incluye recorrido completo por las cinco salas de agua y vapor, masaje Sóliva de la casa, facial de arcilla o gua sha y un intermedio tranquilo con infusión herbal y lectura en los camastros.',
+        'Un itinerario pensado para olvidarse del reloj en las lomas de Ruitoque. Incluye recorrido completo por las cinco salas de agua y vapor, masaje Sóliva de la casa, facial de arcilla o gua sha y un intermedio tranquilo con infusión herbal y lectura en los camastros.',
       highlights: [
-        'Recorrido libre de 90 min por el circuito hidrotermal',
+        'Recorrido libre por el circuito hidrotermal de 5 salas',
         'Masaje Sóliva de 60 min + Facial Calma Profunda',
-        'Intermedio con infusión de manzanilla y repostería ligera',
-        'Prioridad de horario y kit de cortesía de nuestra apoteca'
+        'Intermedio con infusión de manzanilla y panadería artesanal',
+        'Prioridad de horario y detalle de cortesía de nuestra apoteca'
       ],
-      price: 3950,
+      price: 490000,
       image: 'assets/images/suite-lounge.jpg',
-      alt: 'Área de descanso silenciosa con tumbona beige y toalla de algodón'
+      alt: 'Área de descanso silenciosa con tumbona beige y toalla de algodón enrollada'
     }
   ],
 
@@ -450,8 +451,8 @@ window.Soliva.DATA = {
       id: 'time',
       question: '¿De cuánto tiempo dispones?',
       options: [
-        { value: 'short', title: 'Alrededor de 60 – 75 min', desc: 'Un respiro preciso dentro de la semana.' },
-        { value: 'medium', title: '90 – 120 min', desc: 'Tiempo ideal para desconectar sin prisas.' },
+        { value: 'short', title: 'Alrededor de 60 min', desc: 'Un respiro preciso dentro de la semana.' },
+        { value: 'medium', title: '90 min', desc: 'Tiempo ideal para desconectar sin prisas.' },
         { value: 'long', title: 'Más de 2 horas', desc: 'Una experiencia completa de inmersión.' },
         { value: 'flex', title: 'Soy flexible', desc: 'Muéstrame la recomendación ideal.' }
       ]
@@ -463,12 +464,12 @@ window.Soliva.DATA = {
       id: 'pausa',
       kicker: 'Plan Esencial',
       name: 'Pausa Mensual',
-      monthlyPrice: 2250,
-      annualMonthlyPrice: 1910,
+      monthlyPrice: 320000,
+      annualMonthlyPrice: 272000,
       featured: false,
       features: [
         '1 Masaje Sóliva de 60 min o Facial al mes',
-        '1 Acceso al circuito hidrotermal (90 min)',
+        '1 Acceso al circuito hidrotermal al mes',
         '10 % de beneficio en Apoteca Botánica',
         'Prioridad de reserva en fin de semana'
       ]
@@ -477,12 +478,12 @@ window.Soliva.DATA = {
       id: 'constante',
       kicker: 'Recomendado',
       name: 'Ritual Constante',
-      monthlyPrice: 3850,
-      annualMonthlyPrice: 3270,
+      monthlyPrice: 540000,
+      annualMonthlyPrice: 459000,
       featured: true,
       features: [
         '2 Tratamientos de 60 min (acumulables 60 días)',
-        'Acceso ilimitado al circuito de martes a viernes',
+        'Acceso al circuito de martes a viernes',
         '1 Pase de invitado por trimestre',
         '15 % de beneficio en experiencias privadas y apoteca'
       ]
@@ -491,14 +492,14 @@ window.Soliva.DATA = {
       id: 'circulo',
       kicker: 'Cupo Limitado · 25 Miembros',
       name: 'Círculo Privado',
-      monthlyPrice: 6400,
-      annualMonthlyPrice: 5440,
+      monthlyPrice: 890000,
+      annualMonthlyPrice: 756500,
       featured: false,
       features: [
         '2 Rituales de 90 min o 1 Suite Privada al mes',
-        'Acceso ilimitado al circuito todos los días abiertos',
-        'Taquilla personalizada con bata y sandalias propias',
-        'Concierge directo por WhatsApp y cancelación flexible'
+        'Acceso al circuito todos los días de apertura',
+        'Casillero personalizado con bata y sandalias propias',
+        'Atención directa por WhatsApp y cancelación flexible'
       ]
     }
   ],
@@ -509,7 +510,7 @@ window.Soliva.DATA = {
       title: 'Aceite Corporal Ciprés & Almendra',
       volume: '100 ml · Frasco ámbar',
       notes: 'Prensado en frío. Notas de ciprés, cáscara de bergamota y madera tibia.',
-      price: 780,
+      price: 145000,
       image: 'assets/images/product-oil.jpg',
       alt: 'Frasco gotero ámbar de aceite corporal sobre bandeja de latón con eucalipto'
     },
@@ -518,95 +519,95 @@ window.Soliva.DATA = {
       title: 'Elixir Facial de Olivo & Resina',
       volume: '30 ml · Gotero botánico',
       notes: 'Sérum nocturno ligero para calmar, nutrir y devolver suavidad.',
-      price: 920,
+      price: 175000,
       image: 'assets/images/product-oil-plate.jpg',
       alt: 'Frasco minimalista de elixir facial sobre plato de cerámica artesanal'
     },
     {
       id: 'bruma-lavanda',
       title: 'Bruma de Almohada Salvia & Lavanda',
-      volume: '50 ml · Vidrio reciclado',
-      notes: 'Destilado hidroalcohólico suave para perfumar sábanas antes de dormir.',
-      price: 540,
+      volume: '100 ml · Atomizador ámbar',
+      notes: 'Destilado suave para rociar sobre sábanas y almohadas antes de descansar.',
+      price: 95000,
       image: 'assets/images/product-mist.jpg',
-      alt: 'Gotero de vidrio y frasco ámbar sobre piedra travertino blanca con sombra cálida'
+      alt: 'Frasco atomizador spray de vidrio ámbar con tapa negra mate sobre piedra travertino con lavanda y salvia'
     },
     {
       id: 'vela-eucalipto',
       title: 'Vela Botánica Eucalipto & Cedro',
-      volume: '240 g · Cera de soya',
-      notes: 'Aprox. 55 horas de combustión limpia. Mecha de algodón sin blanquear.',
-      price: 680,
+      volume: '240 g · Vaso de vidrio ámbar',
+      notes: 'Cera de soya y mecha de algodón sin blanquear. Aprox. 55 horas de uso.',
+      price: 120000,
       image: 'assets/images/product-candle.jpg',
-      alt: 'Vela blanca artesanal junto a ramas frescas de eucalipto y lino verde'
+      alt: 'Vela artesanal encendida dentro de vaso de vidrio ámbar reciclable sobre travertino con eucalipto y lino verde'
     }
   ],
 
   therapists: [
     {
-      id: 'lucia',
-      name: 'Lucía Mendoza',
+      id: 'valeria',
+      name: 'Valeria Castellanos',
       role: 'Directora de Ritual & Facialista',
-      years: '12 años de práctica',
-      bio: 'Especialista en masaje escultórico facial y protocolos de calma cutánea. Formada entre Ciudad de México y Barcelona.',
+      years: '11 años de práctica',
+      bio: 'Especialista en masaje escultórico facial y recuperación de la barrera cutánea. Formada en Bogotá y Medellín.',
       image: 'assets/images/therapist-1.jpg',
-      alt: 'Retrato de Lucía Mendoza, directora de rituales'
+      alt: 'Retrato editorial de Valeria Castellanos, directora de rituales en Sóliva'
     },
     {
-      id: 'sebastian',
-      name: 'Sebastián Roldán',
+      id: 'andres',
+      name: 'Andrés Felipe Mejía',
       role: 'Masoterapia & Tejido Profundo',
       years: '9 años de práctica',
-      bio: 'Fisioterapeuta de formación. Combina liberación miofascial lenta con termoterapia de basalto para recuperación real.',
+      bio: 'Fisioterapeuta graduado en Bucaramanga. Combina liberación miofascial lenta con termoterapia de basalto.',
       image: 'assets/images/therapist-2.jpg',
-      alt: 'Retrato de Sebastián Roldán, especialista en tejido profundo'
+      alt: 'Retrato editorial de Andrés Felipe Mejía, especialista en tejido profundo'
     },
     {
-      id: 'camila',
-      name: 'Camila Navarro',
+      id: 'juliana',
+      name: 'Juliana Quintero',
       role: 'Aromaterapia & Corporales',
       years: '8 años de práctica',
-      bio: 'Diseña nuestras mezclas de aceites esenciales de temporada y guía los rituales de exfoliación mineral y drenaje.',
+      bio: 'Formula las mezclas de aceites y arcillas colombianas de temporada y guía los rituales de exfoliación mineral.',
       image: 'assets/images/therapist-3.jpg',
-      alt: 'Retrato de Camila Navarro, especialista en aromaterapia'
+      alt: 'Retrato editorial de Juliana Quintero, especialista en aromaterapia y corporales'
     },
     {
-      id: 'martin',
-      name: 'Martín Esquivel',
+      id: 'mateo',
+      name: 'Mateo Villamizar',
       role: 'Guía Hidrotermal & Respiración',
       years: '10 años de práctica',
-      bio: 'Acompaña el recorrido de cinco temperaturas, sesiones de contraste frío y técnicas de respiración para el descanso.',
+      bio: 'Acompaña el recorrido de cinco temperaturas, sesiones de contraste frío y pausas guiadas de respiración.',
       image: 'assets/images/therapist-4.jpg',
-      alt: 'Retrato de Martín Esquivel, guía hidrotermal'
+      alt: 'Retrato editorial de Mateo Villamizar, guía hidrotermal en Sóliva'
     }
   ],
 
   testimonials: [
     {
       quote:
-        'Llevo años buscando un spa donde el silencio sea verdadero y no una promesa en la pared. En Sóliva entras a la pizarra tibia y el reloj desaparece.',
-      author: 'Mariana Orozco',
-      context: 'Ritual Termal + Masaje Sóliva'
+        'Encontrar un espacio cerca de Bucaramanga donde el silencio se respete de verdad no es fácil. En Sóliva entras al tepidarium y el reloj simplemente se detiene.',
+      author: 'Carolina Suárez',
+      context: 'Termal + Masaje Sóliva · Floridablanca'
     },
     {
       quote:
-        'El masaje de tejido profundo con Sebastián resolvió una contractura que arrastraba meses, y sin el ambiente frío de un consultorio médico.',
-      author: 'Alejandro Ibáñez',
-      context: 'Miembro Ritual Constante'
+        'El trabajo de tejido profundo con Andrés Felipe me quitó una molestia de espalda que llevaba meses, sin el ambiente frío de un consultorio clínico.',
+      author: 'Santiago Prada',
+      context: 'Miembro Ritual Constante · Bucaramanga'
     },
     {
       quote:
-        'Regalamos la Suite Privada por nuestro aniversario. El detalle del sobre en papel algodón y la luz del ventanal hicieron la tarde inolvidable.',
-      author: 'Sofía & Diego Castañeda',
-      context: 'Suite Privada en Pareja'
+        'Regalamos la Suite Privada en nuestro aniversario. La piedra oscura, las velas y la atención sin apuro hicieron la tarde inolvidable.',
+      author: 'Daniela & Nicolás Rueda',
+      context: 'Suite Privada en Pareja · Ruitoque'
     }
   ],
 
-  press: [
-    'AD México',
-    'Monocle Travel',
-    'Gatopardo',
-    'Architectural Digest'
+  pillars: [
+    'Aguas termales filtradas',
+    'Botánica orgánica colombiana',
+    'Aforo limitado por franja',
+    'Terapeutas certificados'
   ],
 
   faqs: [
@@ -616,23 +617,70 @@ window.Soliva.DATA = {
     },
     {
       q: '¿Qué necesito llevar para el circuito hidrotermal?',
-      a: 'Únicamente tu traje de baño. Nosotros preparamos tu bata de algodón peinado, sandalias antideslizantes, toallas, gorro opcional y productos botánicos de ducha. Las taquillas son individuales.'
+      a: 'Únicamente tu vestido de baño. Nosotros preparamos tu bata de algodón peinado, sandalias antideslizantes, toallas, gorro opcional y productos botánicos de ducha. Los casilleros son individuales.'
     },
     {
-      q: '¿Cuál es la política de silencio y teléfonos?',
-      a: 'Para cuidar la experiencia de los 14 huéspedes por turno, todo el recorrido termal y las áreas de reposo son espacios libres de teléfonos y cámaras. Agradecemos mantener la voz baja.'
+      q: '¿Cuál es la política de silencio y celulares?',
+      a: 'Para cuidar el descanso de las 14 personas por franja, todo el recorrido termal y las áreas de reposo son espacios libres de celulares y cámaras. Agradecemos mantener la voz baja.'
     },
     {
-      q: '¿Puedo acudir si estoy embarazada o tengo una condición médica?',
-      a: 'Sí, contamos con masajes prenatales adaptados a partir del segundo trimestre. Recomendamos evitar el Caldarium (40 °C) y la Sauna de Cedro durante el embarazo o en caso de hipertensión no controlada; indícalo en el paso de personalización sensorial.'
+      q: '¿Puedo acudir si estoy en embarazo o tengo alguna condición médica?',
+      a: 'Sí, ofrecemos masajes prenatales adaptados a partir del segundo trimestre. Recomendamos evitar el Caldarium (40 °C) y la Sauna de Cedro durante el embarazo o en caso de hipertensión no controlada; indícalo en el paso de personalización sensorial.'
     },
     {
       q: '¿Puedo cambiar o cancelar mi cita?',
-      a: 'Puedes reprogramar o cancelar sin cargo hasta con 24 horas de anticipación. En cancelaciones el mismo día se retiene el 50 % del servicio para respetar el tiempo de nuestro equipo.'
+      a: 'Puedes reprogramar o cancelar sin cargo hasta con 24 horas de anticipación. En cancelaciones el mismo día o inasistencias se retiene el 50 % del servicio para respetar el tiempo de nuestro equipo.'
     },
     {
       q: '¿Organizan experiencias privadas para grupos pequeños?',
-      a: 'Sí. Reservamos la casa termal a puerta cerrada para grupos de entre 6 y 14 personas (retiros de equipo, celebraciones íntimas o mañanas editoriales). Escríbenos por WhatsApp o correo para preparar una propuesta.'
+      a: 'Sí. Reservamos la casa termal a puerta cerrada para grupos de entre 6 y 14 personas en Ruitoque (retiros de equipo, celebraciones íntimas o mañanas privadas). Escríbenos por WhatsApp o correo para coordinar la fecha.'
     }
-  ]
+  ],
+
+  legal: {
+    datos: {
+      title: 'Política de Tratamiento de Datos Personales',
+      subtitle: 'Ley 1581 de 2012 · Decreto 1377 de 2013 (Colombia)',
+      sections: [
+        {
+          heading: '1. Responsable del tratamiento',
+          body: 'SÓLIVA Casa Termal & Spa, ubicada en Km 2 Vía Ruitoque, Floridablanca, Santander, Colombia (correo: hola@solivaspa.co · teléfono: +57 316 490 8820), actúa como responsable del tratamiento de los datos personales suministrados voluntariamente al solicitar reservas, membresías, certificados de regalo o compras en nuestra apoteca.'
+        },
+        {
+          heading: '2. Finalidad de la recolección',
+          body: 'Tus datos (nombre, teléfono, correo electrónico y notas sensoriales o de bienestar compartidas de forma voluntaria) se utilizan exclusivamente para gestionar y confirmar tu cita, adaptar la cabina a tus preferencias, emitir comprobantes, atender solicitudes por WhatsApp y, únicamente si te suscribes, enviarte nuestra carta estacional mensual.'
+        },
+        {
+          heading: '3. Derechos del titular (Habeas Data)',
+          body: 'De acuerdo con la Ley 1581 de 2012, puedes conocer, actualizar, rectificar y solicitar la supresión de tus datos personales, así como revocar la autorización otorgada, en cualquier momento y sin costo alguno.'
+        },
+        {
+          heading: '4. Canal de atención y vigencia',
+          body: 'Para ejercer tus derechos escríbenos a hola@solivaspa.co con el asunto «Habeas Data». Responderemos las consultas en un máximo de diez (10) días hábiles y los reclamos en quince (15) días hábiles conforme a la normativa colombiana vigente.'
+        }
+      ]
+    },
+    terminos: {
+      title: 'Términos de Reserva y Cancelaciones',
+      subtitle: 'Condiciones de servicio · SÓLIVA Casa Termal & Spa',
+      sections: [
+        {
+          heading: '1. Reservas y puntualidad',
+          body: 'Las citas y accesos al circuito hidrotermal están sujetos a nuestro aforo máximo de 14 huéspedes por franja. Recomendamos llegar 20 minutos antes. En caso de retraso, la sesión finalizará a la hora programada para no afectar al siguiente turno.'
+        },
+        {
+          heading: '2. Reprogramación y cancelaciones',
+          body: 'Puedes reprogramar o cancelar sin ningún cargo hasta con 24 horas de anticipación escribiendo a +57 316 490 8820 o hola@solivaspa.co. Las cancelaciones con menos de 24 horas o inasistencias generan un cargo del 50 % del valor del servicio.'
+        },
+        {
+          heading: '3. Tarjetas de regalo y membresías',
+          body: 'Los certificados de regalo tienen vigencia de doce (12) meses desde su emisión, son transferibles y no reembolsables en efectivo. Las membresías se renuevan de forma mensual o anual según la modalidad elegida y pueden pausarse avisando con 10 días de anticipación.'
+        },
+        {
+          heading: '4. Convivencia y salud',
+          body: 'El espacio es libre de celulares, humo y alcohol. El huésped debe informar previamente embarazo, alergias o condiciones cardiovasculares. Todos los valores están expresados en pesos colombianos (COP) e incluyen impuestos aplicables; la opción USD es únicamente referencial.'
+        }
+      ]
+    }
+  }
 };

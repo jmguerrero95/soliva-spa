@@ -17,13 +17,13 @@
 
     if (isOpen) {
       dot.classList.remove('is-closed');
-      statusText.textContent = `Abierto hoy hasta las 21:00 · 3 turnos disponibles`;
+      statusText.textContent = 'Abierto hoy hasta las 21:00 · 3 turnos disponibles';
     } else if (day === closedDay) {
       dot.classList.add('is-closed');
       statusText.textContent = closedNote;
     } else {
       dot.classList.add('is-closed');
-      statusText.textContent = `Cerrado ahora · Abrimos a las 09:00`;
+      statusText.textContent = 'Cerrado ahora · Abrimos a las 09:00';
     }
   }
 
@@ -53,17 +53,20 @@
     const nav = document.getElementById('mobile-nav');
     const openBtn = document.getElementById('menu-toggle');
     const closeBtn = document.getElementById('mobile-nav-close');
-    if (!nav || !openBtn) return;
+    if (!nav || !openBtn) return null;
 
     const open = () => {
       nav.classList.add('is-open');
       openBtn.setAttribute('aria-expanded', 'true');
       document.body.classList.add('is-locked');
+      if (closeBtn) closeBtn.focus();
     };
     const close = () => {
+      if (!nav.classList.contains('is-open')) return;
       nav.classList.remove('is-open');
       openBtn.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('is-locked');
+      openBtn.focus();
       if (onScroll) window.setTimeout(onScroll, 50);
     };
 
@@ -124,7 +127,6 @@
     );
     items.forEach((el) => obs.observe(el));
 
-    // Respaldo inmediato para saltos por ancla o pantallas móviles altas
     window.addEventListener('scroll', revealVisible, { passive: true });
     window.addEventListener('resize', revealVisible, { passive: true });
     window.addEventListener('hashchange', () => window.setTimeout(revealVisible, 120));
@@ -158,9 +160,13 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const anyOpen =
+          document.querySelector('.modal-backdrop.is-open, .drawer-backdrop.is-open, .mobile-nav.is-open');
+        if (anyOpen) e.preventDefault();
         window.Soliva.booking.close();
         window.Soliva.ui.closeBag();
         window.Soliva.ui.closeMembershipModal();
+        window.Soliva.ui.closeLegalModal();
         if (mobileNav) mobileNav.close();
       }
     });

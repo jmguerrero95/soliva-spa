@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Reactive State, Persistence & Formatting Helpers
+   Reactive State, Persistence & Formatting Helpers (Colombia — COP / USD)
    ========================================================================== */
 
 window.Soliva = window.Soliva || {};
 
 (function () {
-  const BAG_KEY = 'soliva_bag_v1';
-  const CURRENCY_KEY = 'soliva_currency_v1';
+  const BAG_KEY = 'soliva_bag_co_v1';
+  const CURRENCY_KEY = 'soliva_currency_co_v1';
 
   function loadJSON(key, fallback) {
     try {
@@ -26,7 +26,7 @@ window.Soliva = window.Soliva || {};
   }
 
   const state = {
-    currency: loadJSON(CURRENCY_KEY, 'MXN'),
+    currency: loadJSON(CURRENCY_KEY, 'COP'),
     activeCategory: 'all',
     searchQuery: '',
     durationFilter: 'all',
@@ -36,7 +36,7 @@ window.Soliva = window.Soliva || {};
       mode: 'experience', // 'experience' | 'amount'
       format: 'digital', // 'digital' | 'physical'
       experienceId: 'ritual-respiracion',
-      amount: 2500,
+      amount: 400000,
       to: '',
       from: '',
       message: ''
@@ -44,18 +44,25 @@ window.Soliva = window.Soliva || {};
   };
 
   if (!window.Soliva.DATA.currencies[state.currency]) {
-    state.currency = 'MXN';
+    state.currency = 'COP';
   }
 
-  function formatPrice(mxnAmount) {
-    const cur = window.Soliva.DATA.currencies[state.currency] || window.Soliva.DATA.currencies.MXN;
-    const raw = mxnAmount * cur.rate;
-    const rounded = cur.code === 'MXN' ? Math.round(raw) : Math.round(raw);
-    const formatted = rounded.toLocaleString('es-MX', {
+  function formatPrice(copAmount) {
+    const cur = window.Soliva.DATA.currencies[state.currency] || window.Soliva.DATA.currencies.COP;
+    const raw = copAmount * cur.rate;
+    const rounded = Math.round(raw);
+    if (cur.code === 'COP') {
+      const formatted = rounded.toLocaleString('es-CO', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+      return `${cur.symbol}${formatted}`;
+    }
+    const formatted = rounded.toLocaleString('en-US', {
       minimumFractionDigits: cur.decimals,
       maximumFractionDigits: cur.decimals
     });
-    return cur.code === 'EUR' ? `${formatted} ${cur.symbol}` : `${cur.symbol}${formatted}`;
+    return `${cur.symbol}${formatted}`;
   }
 
   function setCurrency(code) {
@@ -119,7 +126,7 @@ window.Soliva = window.Soliva || {};
     stack.appendChild(el);
     window.setTimeout(() => {
       el.style.opacity = '0';
-      el.style.transform = 'translateY(8px)';
+      el.style.transform = 'translateY(-8px)';
       el.style.transition = 'opacity 260ms ease, transform 260ms ease';
       window.setTimeout(() => el.remove(), 280);
     }, 3200);

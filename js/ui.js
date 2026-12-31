@@ -1,7 +1,7 @@
 /* ==========================================================================
    UI Renderers & Interactive Modules:
    Circuit, Ledger Menu, Ritual Quiz, Suites, Gift Customizer,
-   Memberships, Apothecary & Bag Drawer, Team, Testimonials, FAQ
+   Memberships, Apothecary & Bag Drawer, Team, Pillars, FAQ & Legal Modals
    ========================================================================== */
 
 window.Soliva = window.Soliva || {};
@@ -13,10 +13,22 @@ window.Soliva = window.Soliva || {};
     selectedVariantByTreatment[t.id] = 0;
   });
 
+  let circuitFadeTimer = null;
+  let lastBagTrigger = null;
+  let lastMembershipTrigger = null;
+  let lastLegalTrigger = null;
+
   /* ---------- 1. Thermal Circuit ---------- */
   function renderCircuit() {
     const tabsEl = document.getElementById('circuit-tabs');
     if (!tabsEl) return;
+
+    // Precarga de las 5 fotografías únicas del circuito para cambios fluidos
+    DATA.thermalStations.forEach((st) => {
+      const pre = new Image();
+      pre.src = st.image;
+    });
+
     tabsEl.innerHTML = DATA.thermalStations
       .map(
         (s, idx) => `
@@ -54,6 +66,11 @@ window.Soliva = window.Soliva || {};
     const atmEl = document.getElementById('circuit-atmosphere');
     const benEl = document.getElementById('circuit-benefits');
 
+    if (circuitFadeTimer) {
+      window.clearTimeout(circuitFadeTimer);
+      circuitFadeTimer = null;
+    }
+
     const apply = () => {
       if (img) {
         img.src = s.image;
@@ -72,7 +89,10 @@ window.Soliva = window.Soliva || {};
 
     if (animate && img) {
       img.classList.add('is-fading');
-      window.setTimeout(apply, 180);
+      circuitFadeTimer = window.setTimeout(() => {
+        apply();
+        circuitFadeTimer = null;
+      }, 150);
     } else {
       apply();
     }
@@ -119,9 +139,8 @@ window.Soliva = window.Soliva || {};
       const durOk =
         state.durationFilter === 'all' ||
         t.variants.some((v) => {
-          if (state.durationFilter === 'short') return v.duration <= 75;
-          if (state.durationFilter === 'medium') return v.duration >= 90 && v.duration <= 120;
-          if (state.durationFilter === 'long') return v.duration > 120;
+          if (state.durationFilter === '60') return v.duration === 60;
+          if (state.durationFilter === '90') return v.duration === 90;
           return true;
         });
       return catOk && queryOk && durOk;
@@ -246,7 +265,7 @@ window.Soliva = window.Soliva || {};
         if (bookBtn) {
           const tid = bookBtn.getAttribute('data-book-treatment');
           const vIdx = Number(bookBtn.getAttribute('data-book-variant') || 0);
-          window.Soliva.booking.open({ treatmentId: tid, variantIdx: vIdx });
+          window.Soliva.booking.open({ treatmentId: tid, variantIdx: vIdx }, bookBtn);
         }
       });
     }
@@ -287,12 +306,16 @@ window.Soliva = window.Soliva || {};
       </article>`
       )
       .join('');
+  }
 
+  function bindSuiteEvents() {
+    const wrap = document.getElementById('suites-list');
+    if (!wrap) return;
     wrap.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-book-suite]');
       if (!btn) return;
       const sid = btn.getAttribute('data-book-suite');
-      window.Soliva.booking.open({ treatmentId: sid, variantIdx: 0 });
+      window.Soliva.booking.open({ treatmentId: sid, variantIdx: 0 }, btn);
     });
   }
 
@@ -331,7 +354,7 @@ window.Soliva = window.Soliva || {};
         treatmentId: 'descontracturante',
         variantIdx: time === 'short' ? 0 : 1,
         addon: 'Circuito hidrotermal previo',
-        infusion: 'Infusión de yerbabuena y eucalipto ligero'
+        infusion: 'Infusión de hierbabuena y eucalipto ligero'
       };
     }
     if (temp === 'contrast' || time === 'long') {
@@ -339,7 +362,7 @@ window.Soliva = window.Soliva || {};
         treatmentId: 'ritual-respiracion',
         variantIdx: time === 'long' ? 1 : 0,
         addon: 'Aceite esencial a medida (10 ml)',
-        infusion: 'Té de tila, verbena y cáscara de naranja'
+        infusion: 'Té de limoncillo, verbena y cáscara de naranja'
       };
     }
     return {
@@ -383,8 +406,9 @@ window.Soliva = window.Soliva || {};
           </div>
         </div>`;
 
-      document.getElementById('quiz-book-btn').addEventListener('click', () => {
-        window.Soliva.booking.open({ treatmentId: t.id, variantIdx: rec.variantIdx });
+      const quizBookBtn = document.getElementById('quiz-book-btn');
+      quizBookBtn.addEventListener('click', () => {
+        window.Soliva.booking.open({ treatmentId: t.id, variantIdx: rec.variantIdx }, quizBookBtn);
       });
       document.getElementById('quiz-restart-btn').addEventListener('click', () => {
         quizStep = 0;
@@ -508,7 +532,7 @@ window.Soliva = window.Soliva || {};
         subtitle: `Para ${recipient} · ${fmtLabel}`,
         price: details.price
       });
-      window.Soliva.ui.openBag();
+      openBag(addBtn);
     });
 
     updateGiftPreview();
@@ -548,7 +572,7 @@ window.Soliva = window.Soliva || {};
     document.getElementById('voucher-format-label').textContent =
       state.gift.format === 'physical' ? 'Sobre en papel algodón' : 'Invitación digital';
     document.getElementById('voucher-recipient').textContent =
-      (state.gift.to || '').trim() || 'Camila Fuentes';
+      (state.gift.to || '').trim() || 'Laura Sofía Gómez';
     document.getElementById('voucher-message').textContent =
       (state.gift.message || '').trim() || 'Una tarde sin prisa para descansar entre agua tibia, piedra y silencio.';
     document.getElementById('voucher-exp').textContent = details.label;
@@ -583,7 +607,7 @@ window.Soliva = window.Soliva || {};
     grid.querySelectorAll('[data-membership-inquire]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const m = DATA.memberships.find((x) => x.id === btn.getAttribute('data-membership-inquire'));
-        openMembershipModal(m ? m.name : 'Club Termal');
+        openMembershipModal(m ? m.name : 'Club Termal', btn);
       });
     });
   }
@@ -599,20 +623,27 @@ window.Soliva = window.Soliva || {};
     });
   }
 
-  function openMembershipModal(planName) {
+  function openMembershipModal(planName, triggerEl) {
     const modal = document.getElementById('membership-modal');
     if (!modal) return;
+    lastMembershipTrigger = triggerEl || document.activeElement;
     document.getElementById('membership-plan-input').value = planName;
     document.getElementById('membership-modal-plan').textContent = planName;
     modal.classList.add('is-open');
     document.body.classList.add('is-locked');
+    const closeBtn = modal.querySelector('[data-close-membership]');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeMembershipModal() {
     const modal = document.getElementById('membership-modal');
-    if (!modal) return;
+    if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     document.body.classList.remove('is-locked');
+    if (lastMembershipTrigger && typeof lastMembershipTrigger.focus === 'function') {
+      lastMembershipTrigger.focus();
+      lastMembershipTrigger = null;
+    }
   }
 
   function bindMembershipModal() {
@@ -658,19 +689,23 @@ window.Soliva = window.Soliva || {};
       </article>`
       )
       .join('');
+  }
 
-    grid.querySelectorAll('[data-add-product]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = DATA.apothecary.find((x) => x.id === btn.getAttribute('data-add-product'));
-        if (!p) return;
-        window.Soliva.addToBag({
-          key: `prod-${p.id}`,
-          type: 'product',
-          title: p.title,
-          subtitle: p.volume,
-          price: p.price,
-          image: p.image
-        });
+  function bindApothecaryEvents() {
+    const grid = document.getElementById('apothecary-grid');
+    if (!grid) return;
+    grid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-product]');
+      if (!btn) return;
+      const p = DATA.apothecary.find((x) => x.id === btn.getAttribute('data-add-product'));
+      if (!p) return;
+      window.Soliva.addToBag({
+        key: `prod-${p.id}`,
+        type: 'product',
+        title: p.title,
+        subtitle: p.volume,
+        price: p.price,
+        image: p.image
       });
     });
   }
@@ -728,23 +763,32 @@ window.Soliva = window.Soliva || {};
     if (subtotalEl) subtotalEl.textContent = formatPrice(window.Soliva.getBagSubtotal());
   }
 
-  function openBag() {
+  function openBag(triggerEl) {
     renderBag();
     const drawer = document.getElementById('bag-drawer');
     if (!drawer) return;
+    lastBagTrigger = triggerEl || document.activeElement;
     drawer.classList.add('is-open');
     document.body.classList.add('is-locked');
+    const closeBtn = drawer.querySelector('[data-close-bag]');
+    if (closeBtn) closeBtn.focus();
   }
 
   function closeBag() {
     const drawer = document.getElementById('bag-drawer');
-    if (!drawer) return;
+    if (!drawer || !drawer.classList.contains('is-open')) return;
     drawer.classList.remove('is-open');
     document.body.classList.remove('is-locked');
+    if (lastBagTrigger && typeof lastBagTrigger.focus === 'function') {
+      lastBagTrigger.focus();
+      lastBagTrigger = null;
+    }
   }
 
   function bindBagEvents() {
-    document.querySelectorAll('[data-open-bag]').forEach((b) => b.addEventListener('click', openBag));
+    document.querySelectorAll('[data-open-bag]').forEach((b) => {
+      b.addEventListener('click', () => openBag(b));
+    });
     const drawer = document.getElementById('bag-drawer');
     if (!drawer) return;
     drawer.addEventListener('click', (e) => {
@@ -798,12 +842,12 @@ window.Soliva = window.Soliva || {};
 
     grid.querySelectorAll('[data-book-therapist]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        window.Soliva.booking.open({ therapistId: btn.getAttribute('data-book-therapist') });
+        window.Soliva.booking.open({ therapistId: btn.getAttribute('data-book-therapist') }, btn);
       });
     });
   }
 
-  /* ---------- 9. Testimonials & Press ---------- */
+  /* ---------- 9. Testimonials & 4 Pillars ---------- */
   function renderTestimonials() {
     const grid = document.getElementById('testimonials-grid');
     if (grid) {
@@ -820,9 +864,9 @@ window.Soliva = window.Soliva || {};
         )
         .join('');
     }
-    const press = document.getElementById('press-items');
-    if (press) {
-      press.innerHTML = DATA.press.map((p) => `<span>${escapeHTML(p)}</span>`).join('');
+    const pillarsEl = document.getElementById('pillars-items');
+    if (pillarsEl && DATA.pillars) {
+      pillarsEl.innerHTML = DATA.pillars.map((p) => `<span>${escapeHTML(p)}</span>`).join('');
     }
   }
 
@@ -866,6 +910,58 @@ window.Soliva = window.Soliva || {};
     });
   }
 
+  /* ---------- 11. Colombian Legal Modals (Ley 1581 & Términos) ---------- */
+  function openLegalModal(type, triggerEl) {
+    const doc = DATA.legal && DATA.legal[type];
+    const modal = document.getElementById('legal-modal');
+    if (!doc || !modal) return;
+
+    lastLegalTrigger = triggerEl || document.activeElement;
+    document.getElementById('legal-modal-title').textContent = doc.title;
+    document.getElementById('legal-modal-subtitle').textContent = doc.subtitle;
+    document.getElementById('legal-modal-body').innerHTML = doc.sections
+      .map(
+        (sec) => `
+      <div class="legal-section">
+        <h4>${escapeHTML(sec.heading)}</h4>
+        <p>${escapeHTML(sec.body)}</p>
+      </div>`
+      )
+      .join('');
+
+    modal.classList.add('is-open');
+    document.body.classList.add('is-locked');
+    const closeBtn = modal.querySelector('[data-close-legal]');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLegalModal() {
+    const modal = document.getElementById('legal-modal');
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    if (lastLegalTrigger && typeof lastLegalTrigger.focus === 'function') {
+      lastLegalTrigger.focus();
+      lastLegalTrigger = null;
+    }
+  }
+
+  function bindLegalModals() {
+    document.querySelectorAll('[data-open-legal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openLegalModal(btn.getAttribute('data-open-legal'), btn);
+      });
+    });
+
+    const modal = document.getElementById('legal-modal');
+    if (!modal) return;
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target.closest('[data-close-legal]')) {
+        closeLegalModal();
+      }
+    });
+  }
+
   function refreshPrices() {
     renderTreatments();
     renderSuites(true);
@@ -883,17 +979,20 @@ window.Soliva = window.Soliva || {};
     renderTreatments();
     bindMenuEvents();
     renderSuites();
+    bindSuiteEvents();
     renderQuiz();
     initGiftCustomizer();
     renderMemberships();
     bindBillingToggle();
     bindMembershipModal();
     renderApothecary();
+    bindApothecaryEvents();
     renderBag();
     bindBagEvents();
     renderTeam();
     renderTestimonials();
     renderFAQ();
+    bindLegalModals();
 
     document.addEventListener('soliva:currency-change', refreshPrices);
     document.addEventListener('soliva:bag-change', renderBag);
@@ -903,6 +1002,8 @@ window.Soliva = window.Soliva || {};
     init,
     openBag,
     closeBag,
-    closeMembershipModal
+    closeMembershipModal,
+    openLegalModal,
+    closeLegalModal
   };
 })();
